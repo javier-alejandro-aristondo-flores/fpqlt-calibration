@@ -1,0 +1,4 @@
+{
+  "include": ["fpqlt"],
+  "typeCheckingMode": "strict"
+}

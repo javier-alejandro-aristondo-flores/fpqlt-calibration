@@ -1,0 +1,92 @@
+FPQLT lattice research suite
+
+The single-excitation FPQLT C1 Hamiltonian on a hexagonal lattice,
+emitted as compiled C kernels by `compose-physics` and exposed in
+Python through a controller-style API.
+
+Architecture
+------------
+The lattice is the only public Python face. Wavefunction amplitudes
+mutate through the controller's named operations (`Initialize`, `Step`);
+Hamiltonian parameters mutate through `Quench` / `Ramp`. Reads
+(`Amplitudes`, `Occupancies`, `Energy`, `Norm`,
+`Momentum_Distribution`, `Participation_Ratio`, ...) are unrestricted.
+
+The physics lives entirely in the emitted shared library
+(`registry/<problem>-<hash>/lib<problem>.so`). The Python wrapper
+parses `manifest.sexp`, allocates the flat double buffer, and binds
+`compute_residual` and `compute_update` via `ctypes`. Adding new
+analytical observables means adding a function to `fpqlt/observables.py`;
+adding new physics means re-rendering the Lisp from `fpqlt/compose.py`
+and re-registering.
+
+Layout
+------
+  fpqlt/__init__.py     public Compose factory + per-process startup
+  fpqlt/lattice.py      HexagonalLatticeGraph + Site + Edge controller
+  fpqlt/observables.py  Fourier_Transform, Bulk/Edge, IPR, Local_Current
+  fpqlt/compose.py      Render_Problem (Lisp generator + CLI)
+  fpqlt/_core.py        _Physics_Core ctypes wrapper (private)
+  visualizer.ipynb      side-by-side real-space / momentum-space animation
+  registry/             populated by `compose_physics register`
+
+Lifecycle
+---------
+  import fpqlt
+  import numpy as np
+
+  lattice = fpqlt.Compose(depth=3)
+
+  lattice.Quench(J0=1.0, PhiG=0.0, dt=1e-3)
+  initial_amplitudes = ...
+  lattice.Initialize(initial_amplitudes)
+
+  for _ in range(200):
+      lattice.Step()
+
+  print(lattice.Energy(), lattice.Norm())
+  print(lattice[5].amplitude, lattice[5].occupancy)
+  print(lattice[(0, 1)].phase, lattice[(0, 1)].graph_distance)
+
+Mutation semantics
+------------------
+  Every mutation flows through the channel mechanism in the compiled .so.
+  No Python code writes the state buffer directly.
+
+  Wavefunction amplitudes:  Initialize (sets psi via additive creation pokes;
+                            dt is quenched to 0 during the loop to suppress
+                            dynamics between pokes, then restored).
+  Hamiltonian parameters:   Quench (instantaneous, via the quench channel;
+                            1-indexed dispatch so the auto-zero of quench_target
+                            to 0.0 is inert and never aliases a real parameter).
+  Edge phases / onsite:     lattice[i].Quench(onsite=h);
+                            lattice[(i,j)].Quench(phase=chi).
+  Reads:                    free, via the Site / Edge views and the
+                            controller's Amplitudes / Energy / ...
+                            methods.
+
+Requirements
+------------
+  - Python 3.13+, numpy, plotly, jupyter
+  - SBCL 2.6+ (for compose-physics registration)
+  - cc (or override CC=...) and make
+  - darcs (for tracking changes; the suite itself does not require it)
+
+Where the rest of the FPQLT story lives
+---------------------------------------
+  - The Hamiltonian's authoring layer (complex amplitudes, Hermitian
+    tight-binding, eigenvalue residual, Schrödinger evolution) is at
+    ../n-Op/compose-physics/algebra/quantum/.
+  - The patent narrative (C1 -> C5 mappings to financial products) is
+    archived at ~/Downloads/KTR Capital Mail - FPQLT derived mappings...
+  - This suite implements C1 only. C2 (Vesica geometry), C3 (Floquet
+    drive), C4 (gauge field), and C5 (Bose-Hubbard) reuse the same
+    quantum authoring layer and slot in as siblings to fpqlt.compose.
+
+Known limitations (planned for v3)
+-----------------------------------
+  - Ramp is an alias for Quench. v3 will integrate a tau-driven gradual
+    ramp using a per-parameter rate slot (`set-rate` channel in
+    compose-physics/quantum).
+  - Forward Euler is the only integrator. v3 will add RK4 / leapfrog
+    in evolution.lisp.
