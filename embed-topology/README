@@ -1,0 +1,76 @@
+embed-topology
+==============
+
+K-based topology generator. Each .k file in topologies/ defines an
+adjacency matrix m and a coordinate list c, then calls emit[m;c] from
+core.k to write the canonical EDGES + COORDS stdout output that
+downstream consumers (notably fpqlt-calibration's compose.py) parse.
+
+Output format
+-------------
+
+Two sections, each introduced by a header line:
+
+  EDGES
+  <i> <j>
+  ...
+  COORDS
+  <x> <y>
+  ...
+
+Edges appear once per undirected pair, with i < j, in row-major order
+over the upper triangle of m. Coordinates appear in vertex-index
+order. Doubles use K's default printer; downstream Python parses each
+token with float().
+
+Verbs in core.k
+---------------
+
+  nbrs[m;i]      neighbours of vertex i in matrix m, restricted to j>i
+  edgeline[i;j]  format one (i,j) pair as "i j\n"
+  coordline[c]   format one (x,y) pair as "x y\n"
+  emit[m;c]      emit "EDGES\n<edges>COORDS\n<coords>" to stdout
+
+Each topology .k file in topologies/ loads core.k with this idiom near
+the top:
+
+  . "\n"/0:(("/"/-1_"/"\`argv 1),"/../core.k")
+
+That dot-evaluates the contents of ../core.k relative to the topology
+script's path, making nbrs / edgeline / coordline / emit available
+(the verbs use :: global assignment so they survive the dot-eval).
+
+The order parameter (or any other configuration) comes from `argv. By
+convention the first user argument is at `argv 2 (`argv 0 is "k", `argv 1
+is the script path). For example:
+
+  k embed-topology/topologies/chain.k 5
+
+invokes chain.k with order=5, producing a 5-vertex chain.
+
+Adding a new topology
+---------------------
+
+Drop a new .k file in topologies/. It should:
+
+  1. Load core.k via the dot-eval idiom above.
+  2. Read its scale/order parameter from `argv 2 (parsed with .: from
+     the string).
+  3. Construct the adjacency matrix m and the coordinate list c.
+  4. Call emit[m;c].
+
+The matrix is symmetric and entries are 0/1; the coordinates are pairs
+of doubles (one per vertex); both are computed however the topology
+needs.
+
+Standard topologies
+-------------------
+
+  chain.k       linear n-vertex chain
+  cycle.k       n-vertex cycle
+  square.k      order x order square lattice
+  cubic.k       order x order x order cubic lattice
+  hexagonal.k   polar-depth-d hexagonal region (6 d^2 vertices)
+  honeycomb.k   2 order^2 honeycomb sites (NN edges only)
+  haldane.k     honeycomb with NN + NNN edges (chirality from coords)
+  kagome.k      3 order^2 corner-sharing-triangle sites

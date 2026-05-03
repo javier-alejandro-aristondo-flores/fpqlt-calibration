@@ -1,0 +1,16 @@
+pristine:04679b79498d4db3c0c056e0e13221d0f417051e818ca803251534ca24f1c9d1
+[embed-topology: scaffold + core.k + test4cycle protocol validator
+javierflores@javierflor.es**20260502203508
+ Ignore-this: 63af6b00e6b9109efa5d44ed39d9dbe9384ae11731db77d6fc7ae29dcbe1c648f4f32a98d701954a
+] 
+hash: 0000003276-53a8c292e44e8e40338fce8f2e12fbcfa2b7032c891bc70decf418ed15f6b42e
+[embed-topology: chain + square topology constructors
+javierflores@javierflor.es**20260502203806
+ Ignore-this: 339f3f16573751332d6b14a5fe2f623765c6c52531d2b446fac6f7b90acdd07a96f97d037341587f
+] 
+hash: 0000000915-40472b0bc7c60ed269ce84e0fe71661a23ecffa6f10e26d9d90712d2fc6d8ca7
+[embed-topology: haldane (order=1 hexagonal ring with NN+NNN edges)
+javierflores@javierflor.es**20260502203947
+ Ignore-this: 727e8fb2259173974aa88592f462ba1e6f1f00dbdefe05dac2b72069967b7e785fa1d20305e1d4cf
+] 
+hash: 0000000995-f7ea1937e276d7baf66dd72306a512c07f444e305a9b7f552aaa219d1bc97f75

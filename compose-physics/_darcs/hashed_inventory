@@ -1,0 +1,46 @@
+pristine:bd6a5f16aaa5e2b25d5a66c9adefd9d38ffb1a8a72595bb5d664111bbfce6b87
+[compose-physics: initial baseline
+javierflores@javierflor.es**20260502115156
+ Ignore-this: 47f0ef4668db09d615f0b08af34844eaca8e9116655bc95cddddde3e1f8dbf5151df3972684f4d3b
+] 
+hash: 0000221260-ffd8969281f921b84323ac79e498f310eb25903c3db522681a51b5a461d57798
+[quantum: Hermitian tight-binding authoring layer (amplitudes, operators, evolution, residuals, assembly)
+javierflores@javierflor.es**20260502120204
+ Ignore-this: 149536e47f1e1eae71cad204b94bfad6f2add77381472adc045edd250c217da1a73e6c5da4a74eb1
+] 
+hash: 0000000475-9fd001991f40662607ab3ccf6288e62850b73c3cfddb8f6fe6d4dfdccfe67c28
+[ir: literal-value primitive
+javierflores@javierflor.es**20260502184145
+ Ignore-this: 701375074f8fe70969114d3f6f48007fd514a799c433fc05cb2cc454f9f8b98a0ff911bc7e076b34
+] 
+hash: 0000005283-64cf617710af9864e0a85c1ae481268d35bf22e4d4ed8411f0016d715221885e
+[ir: select dispatch primitive
+javierflores@javierflor.es**20260502190117
+ Ignore-this: d1974702759ae526887ef4cc5a298a104e10d2546e8510f52bedca7f440a39b7ae95d2a827616e6b
+] 
+hash: 0000011010-177316902b9b198427a0f590694d2ed2a9f28be1dbf8c3812452de95abd0b4a3
+[quantum: typed perturbation channels (creation, quench)
+javierflores@javierflor.es**20260502191431
+ Ignore-this: 92cd2207cead66f7c29ca50430bd5b44187f15144c43f48ef068302eee38407125e3bff84c822110
+] 
+hash: 0000000253-1ae797abc47c464dcf79c08ee2b5d846f641813fe67501d1073893c0a9ed90b6
+[quantum: ramp-able parameter dynamics (declare-ramp-able)
+javierflores@javierflor.es**20260502191643
+ Ignore-this: 1fd6133235d266a1563eb8aa6cf61f78b60105f5ba5cd8632053b50775bfedc985adc0b759c2f41c
+] 
+hash: 0000000266-94f3c43efb83f48854584a4488c5c5f5b8c8671f882ddce2b779d59228bd6056
+[darcs hygiene: track quantum layer files (recording oversight from CP3-CP5 asd-only patches)
+javierflores@javierflor.es**20260502193532
+ Ignore-this: 590f8fe5d3ca9cdf825c75c4dbf1b584d536a7fede0d0691664385ab7e54773fafd6deb09af621d0
+] 
+hash: 0000077937-31ed23069e5569e2e297f2ba5defaaab5e68032baf6fb519218041bc4ac7da32
+[quantum: tight-binding consumes topology + hopping-rule
+javierflores@javierflor.es**20260502204203
+ Ignore-this: dcfb278af5a69e6472c7e251d52dee88b4b8162f412261276ad51f2691bc753d9ab502c7f3961c07
+] 
+hash: 0000006552-ed91b10fac3acec676e855fb5b15aa89e9f1c5ab3949471bd678d44ba975bbd9
+[validate: haldane-six-site (topology + channels + ramp end-to-end)
+javierflores@javierflor.es**20260502204810
+ Ignore-this: 3e2b7a75193e7a6b1b07558dfa6c37123f6e9734f9c0e9ae561d026463f2e8ccaa5ac795887da417
+] 
+hash: 0000004879-c465c1d18c40726bbef513a06e4cf476525b4985616eefe2db5730c17ea25dd1
